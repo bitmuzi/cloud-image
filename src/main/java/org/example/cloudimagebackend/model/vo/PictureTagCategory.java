@@ -1,0 +1,21 @@
+package org.example.cloudimagebackend.model.vo;
+
+import lombok.Data;
+
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * 图片标签列表分类视图
+ */
+@Data
+public class PictureTagCategory {
+    /**
+     * 标签列表
+     */
+    List<String> tagList;
+    /**
+     * 分类列表
+     */
+    List<String> categoryList;
+}

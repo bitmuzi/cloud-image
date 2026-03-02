@@ -1,0 +1,66 @@
+server:
+  port: 8123
+  servlet:
+    #    配置上下文, 访问时url应为localhost:8080/api
+    context-path: /api
+    # cookie 30 天过期
+    session:
+      cookie:
+        max-age: 2592000
+spring:
+  application:
+    name: cloud-image-backend
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/cloud_image
+    username: root
+    password: 123456
+  # 开放更大的文件上传体积 默认为1MB
+  servlet:
+    multipart:
+      max-file-size: 10MB
+  # Redis 配置
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    timeout: 5000
+  # session 配置
+  session:
+    store-type: redis
+    # session 30 天过期
+    timeout: 2592000
+
+mybatis-plus:
+  configuration:
+    # MyBatis 转驼峰配置禁用
+    map-underscore-to-camel-case: false
+    # 仅在开发环境打印日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  # 设置逻辑删除
+  global-config:
+    db-config:
+      logic-delete-field: isDelete # 全局逻辑删除的实体字段名
+      logic-delete-value: 1 # 设置逻辑删除值
+      logic-not-delete-value: 0 # 设置逻辑未删除值
+# 接口文档配置
+knife4j:
+  enable: true
+  openapi:
+    title: 接口文档
+    version: v1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - org.example.cloudimagebackend.controller
+# COS对象存储配置（需要从腾讯云获取）
+cos:
+  client:
+    host: xxx
+    secretId: xxx
+    secretKey: xxx
+    region: xxx
+    bucket: xxx
+
